@@ -1,0 +1,107 @@
+@inject NavigationManager navigationManager
+@inject EntradasHuacalesService entradasHuacalesService
+@rendermode InteractiveServer
+
+@page "/EntradasHuacales/Edit/{EntradaId:int}"
+
+
+<PageTitle>Modificar Entrada de Huacales</PageTitle>
+
+
+<div class="container">
+    <EditForm Model="entrada" FormName="FormularioRegistroEntradaHuacales" OnValidSubmit="Modificar">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Modificar Entrada de Huacales</div>
+            </div>
+
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <InputText class="form-control" @bind-Value="entrada.NombreCliente" placeholder="Nombre del Cliente..."></InputText>
+                </div>
+                <div class="mb-3">
+                    <InputNumber class="form-control" @bind-Value="entrada.Cantidad" placeholder="Cantidad..."></InputNumber>
+                </div>
+                <div class="mb-3">
+                    <InputNumber class="form-control" @bind-Value="entrada.Precio" placeholder="Precio..."></InputNumber>
+                </div>
+
+                <div class="mb-3">
+                    <InputDate class="form-control" @bind-Value="entrada.Fecha"></InputDate>
+                </div>
+            </div>
+
+            <div class="card-footer justify-content-center">
+
+                <a href="/EntradasHuacales/Index" class="btn btn-secondary">Volver</a>
+                <button type="button" class="btn btn-danger" @onclick="Eliminar"><span class="bi bi-trash"></span>Eliminar</button>
+                <button type="submit" class="btn btn-primary">Modificar</button>
+                <h3> @mensaje</h3>
+
+            </div>
+        </div>
+    </EditForm>
+
+</div>
+
+
+@code {
+
+    [Parameter]
+    public int EntradaId { get; set; }
+
+    EntradasHuacales entrada { get; set; } = new EntradasHuacales();
+    public string mensaje { get; set; } = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var encontrada = await entradasHuacalesService.Buscar(EntradaId);
+
+        if (encontrada is null)
+        {
+            mensaje = "No se encontró la entrada de huacales";
+            return;
+        }
+
+        entrada = encontrada;
+    }
+
+
+    public async Task Modificar()
+    {
+        var creado = await entradasHuacalesService.Modificar(entrada);
+
+        if (creado)
+        {
+            mensaje = "Se ha modificado con exito";
+            navigationManager.NavigateTo("/EntradasHuacales/Index");
+        }
+        else
+        {
+            mensaje = "No se ha podido crear";
+            navigationManager.NavigateTo("/EntradasHuacales/Index");
+        }
+
+    }
+
+    public async Task Eliminar()
+    {
+        var eliminada = await entradasHuacalesService.Eliminar(entrada.EntradaId);
+        if (eliminada)
+        {
+            mensaje = "Se ha podido eliminar con exito";
+            await Task.Delay(1000);
+            navigationManager.NavigateTo("/EntradasHuacales/Index");
+        }
+        else
+        {
+            mensaje = "No se ha podido eliminar";
+            await Task.Delay(1000);
+        }
+    }
+
+
+}
+

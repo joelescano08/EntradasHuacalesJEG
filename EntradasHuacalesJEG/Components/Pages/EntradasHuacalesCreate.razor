@@ -1,0 +1,75 @@
+@inject NavigationManager navigationManager
+@inject EntradasHuacalesService entradasHuacalesService
+@rendermode InteractiveServer
+
+@page "/EntradasHuacales/Create"
+<PageTitle>Creación de Entrada de Huacales</PageTitle>
+
+<div class="container">
+    <EditForm Model="entrada" FormName="FormularioRegistroEntradaHuacales" OnSubmit="Guardar">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Creación de Entrada de Huacales</div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <InputText class="form-control" @bind-Value="entrada.NombreCliente" placeholder="Nombre del Cliente..."></InputText>
+                </div>
+                <div class="mb-3">
+                    <InputNumber class="form-control" @bind-Value="entrada.Cantidad" placeholder="Cantidad..."></InputNumber>
+                </div>
+                <div class="mb-3">
+                    <InputNumber class="form-control" @bind-Value="entrada.Precio" placeholder="Precio..."></InputNumber>
+                </div>
+
+                <div class="mb-3">
+                    <InputDate class="form-control" @bind-Value="entrada.Fecha"></InputDate>
+                </div>
+
+
+                <div class="container">
+
+
+                </div>
+
+
+
+            </div>
+
+            <div class="card-footer">
+                <a href="/EntradasHuacales/Index" class="btn btn-secondary">Volver</a>
+                <button type="submit" class="btn btn-primary"><span class="bi bi-trash"></span>Guardar</button>
+                <h3> @mensaje</h3>
+            </div>
+        </div>
+    </EditForm>
+
+</div>
+
+
+
+@code {
+    public EntradasHuacales entrada { get; set; } = new EntradasHuacales();
+
+    public string mensaje { get; set; } = string.Empty;
+
+
+    public async Task Guardar()
+    {
+        var creado = entradasHuacalesService.Insertar(entrada);
+
+        if (await creado)
+        {
+            mensaje = "Se ha creado exitosamente";
+            navigationManager.NavigateTo("/EntradasHuacales/Index");
+        }
+        else
+        {
+            mensaje = "No se ha podido crear";
+        }
+
+    }
+}
+
