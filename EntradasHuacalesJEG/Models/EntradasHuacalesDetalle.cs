@@ -7,10 +7,10 @@ namespace EntradasHuacalesJEG.Models
         [Key] 
         public int DetalleId { get; set; }
 
-        //esta llave foranea hacia EntradasHuacales
+        // esta es la llave foraanea a la tabla EntradasHuacales.
         public int EntradaId { get; set; }
 
-        // y esta va a tiposHuacales
+        // y esta hacia hacia TiposHuacales.
         public int TipoId { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "La Cantidad debe ser mayor a 0")]
@@ -18,7 +18,9 @@ namespace EntradasHuacalesJEG.Models
 
         [Range(0, double.MaxValue, ErrorMessage = "El Precio debe ser mayor o igual a 0")]
         public double Precio { get; set; }
-        public EntradasHuacales EntradasHuacales { get; set; } = null!;
-        public TiposHuacales TiposHuacales { get; set; } = null!;
+
+
+        public EntradasHuacales Entrada { get; set; } = null!;
+        public TiposHuacales Tipo { get; set; } = null!;
     }
 }

@@ -7,8 +7,6 @@ namespace EntradasHuacalesJEG.Models
         [Key]
         public int TipoId { get; set; }
 
-
-
         [Required(ErrorMessage = "La Descripción es obligatoria")]
         [MaxLength(100, ErrorMessage = "La Descripción no debe pasar de 100 caracteres")]
         public string Descripcion { get; set; } = string.Empty;
