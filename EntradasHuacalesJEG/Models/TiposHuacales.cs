@@ -15,5 +15,7 @@ namespace EntradasHuacalesJEG.Models
 
         [Range(0, int.MaxValue, ErrorMessage = "La Existencia no puede ser negativa")]
         public int Existencia { get; set; }
+
+        public ICollection<EntradasHuacalesDetalle> Detalles { get; set;} = new List<EntradasHuacalesDetalle>();
     }
 }
