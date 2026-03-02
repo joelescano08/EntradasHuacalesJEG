@@ -1,5 +1,8 @@
 @inject NavigationManager navigationManager
 @inject EntradasHuacalesService entradasHuacalesService
+
+@inject TiposHuacalesService tiposHuacalesService
+
 @rendermode InteractiveServer
 
 @page "/EntradasHuacales/Create"
@@ -15,46 +18,104 @@
             <div class="card-body">
 
                 <div class="mb-3">
-                    <InputText class="form-control" @bind-Value="entrada.NombreCliente" placeholder="Nombre del Cliente..."></InputText>
-                </div>
-                <div class="mb-3">
-                    <InputNumber class="form-control" @bind-Value="entrada.Cantidad" placeholder="Cantidad..."></InputNumber>
-                </div>
-                <div class="mb-3">
-                    <InputNumber class="form-control" @bind-Value="entrada.Precio" placeholder="Precio..."></InputNumber>
+                    <label class="form-label">Nombre del Cliente</label>
+                    <InputText class="form-control"
+                               @bind-Value="entrada.NombreCliente"
+                               placeholder="Nombre del Cliente..."></InputText>
                 </div>
 
                 <div class="mb-3">
-                    <InputDate class="form-control" @bind-Value="entrada.Fecha"></InputDate>
+                    <label class="form-label">Cantidad</label>
+                    <InputNumber class="form-control"
+                                 @bind-Value="entrada.Cantidad"
+                                 placeholder="Cantidad..."></InputNumber>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Precio</label>
+                    <InputNumber class="form-control"
+                                 @bind-Value="entrada.Precio"
+                                 placeholder="Precio..."></InputNumber>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha</label>
+                    <InputDate class="form-control"
+                               @bind-Value="entrada.Fecha"></InputDate>
                 </div>
 
 
-                <div class="container">
+                <div class="container border border-success rounded p-3 mt-4">
 
+                    <div class="mb-3">
+                        <h5 class="m-0">Tipos de Huacales</h5>
+                    </div>
+
+                    <div class="row g-2 align-items-end">
+
+                        <div class="col-4">
+                            <label class="form-label">Descripción del Tipo</label>
+
+                            <InputSelect class="form-control" @bind-Value="nuevoTipo.Descripcion">
+                                <option value="">Seleccione...</option>
+                                <option value="Huacal Rojo">Huacal Rojo</option>
+                                <option value="Huacal Verde">Huacal Verde</option>
+                                <option value="Huacal Azul">Huacal Azul</option>
+                            </InputSelect>
+                        </div>
+
+                        <div class="col-4">
+                            <label class="form-label">Existencia Inicial</label>
+
+                            <InputNumber class="form-control"
+                                         @bind-Value="nuevoTipo.Existencia"
+                                         placeholder="Existencia..."></InputNumber>
+                        </div>
+
+                        <div class="col-4">
+                            <button type="button"
+                                    class="btn btn-primary w-100"
+                                    @onclick="CrearTipoHuacal">
+                                <span class="bi bi-plus-square-fill"></span> Crear Tipo
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-2">
+                        <span class="text-muted">@mensajeTipo</span>
+                    </div>
 
                 </div>
-
-
 
             </div>
 
             <div class="card-footer">
                 <a href="/EntradasHuacales/Index" class="btn btn-secondary">Volver</a>
-                <button type="submit" class="btn btn-primary"><span class="bi bi-trash"></span>Guardar</button>
-                <h3> @mensaje</h3>
+                <button type="submit" class="btn btn-primary">
+                    <span class="bi bi-save"></span> Guardar
+                </button>
+                <h3>@mensaje</h3>
             </div>
         </div>
     </EditForm>
-
 </div>
-
-
 
 @code {
     public EntradasHuacales entrada { get; set; } = new EntradasHuacales();
 
     public string mensaje { get; set; } = string.Empty;
 
+    public TiposHuacales nuevoTipo { get; set; } = new TiposHuacales();
+
+    public string mensajeTipo { get; set; } = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        entrada.Fecha = DateTime.Now;
+
+        nuevoTipo.Existencia = 0;
+    }
 
     public async Task Guardar()
     {
@@ -69,7 +130,36 @@
         {
             mensaje = "No se ha podido crear";
         }
+    }
 
+    public async Task CrearTipoHuacal()
+    {
+        if (string.IsNullOrWhiteSpace(nuevoTipo.Descripcion))
+        {
+            mensajeTipo = "Debe seleccionar una descripción para el tipo de huacal.";
+            return;
+        }
+
+        if (nuevoTipo.Existencia < 0)
+        {
+            mensajeTipo = "La existencia no puede ser negativa.";
+            return;
+        }
+
+        var creado = await tiposHuacalesService.Insertar(nuevoTipo);
+
+        if (creado)
+        {
+            mensajeTipo = "Tipo de huacal creado correctamente.";
+
+            nuevoTipo = new TiposHuacales
+            {
+                Existencia = 0
+            };
+        }
+        else
+        {
+            mensajeTipo = "No se pudo crear el tipo de huacal.";
+        }
     }
 }
-

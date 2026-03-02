@@ -47,6 +47,105 @@ namespace EntradasHuacalesJEG.Migrations
 
                     b.ToTable("EntradasHuacales");
                 });
+
+            modelBuilder.Entity("EntradasHuacalesJEG.Models.EntradasHuacalesDetalle", b =>
+                {
+                    b.Property<int>("DetalleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DetalleId"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EntradaId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Precio")
+                        .HasColumnType("float");
+
+                    b.Property<int>("TipoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("DetalleId");
+
+                    b.HasIndex("EntradaId");
+
+                    b.HasIndex("TipoId");
+
+                    b.ToTable("EntradasHuacalesDetalle");
+                });
+
+            modelBuilder.Entity("EntradasHuacalesJEG.Models.TiposHuacales", b =>
+                {
+                    b.Property<int>("TipoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TipoId"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Existencia")
+                        .HasColumnType("int");
+
+                    b.HasKey("TipoId");
+
+                    b.ToTable("TiposHuacales");
+
+                    b.HasData(
+                        new
+                        {
+                            TipoId = 1,
+                            Descripcion = "Huacal Rojo",
+                            Existencia = 50
+                        },
+                        new
+                        {
+                            TipoId = 2,
+                            Descripcion = "Huacal Verde",
+                            Existencia = 50
+                        },
+                        new
+                        {
+                            TipoId = 3,
+                            Descripcion = "Huacal Azul",
+                            Existencia = 50
+                        });
+                });
+
+            modelBuilder.Entity("EntradasHuacalesJEG.Models.EntradasHuacalesDetalle", b =>
+                {
+                    b.HasOne("EntradasHuacalesJEG.Models.EntradasHuacales", "Entrada")
+                        .WithMany("Detalle")
+                        .HasForeignKey("EntradaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EntradasHuacalesJEG.Models.TiposHuacales", "Tipo")
+                        .WithMany("Detalles")
+                        .HasForeignKey("TipoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Entrada");
+
+                    b.Navigation("Tipo");
+                });
+
+            modelBuilder.Entity("EntradasHuacalesJEG.Models.EntradasHuacales", b =>
+                {
+                    b.Navigation("Detalle");
+                });
+
+            modelBuilder.Entity("EntradasHuacalesJEG.Models.TiposHuacales", b =>
+                {
+                    b.Navigation("Detalles");
+                });
 #pragma warning restore 612, 618
         }
     }
