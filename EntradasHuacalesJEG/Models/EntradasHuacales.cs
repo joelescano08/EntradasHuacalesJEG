@@ -20,4 +20,5 @@ public class EntradasHuacales
     public double Precio { get; set; }
 
 
+    public ICollection<EntradasHuacalesDetalle> Detalle { get; set; } = new List<EntradasHuacalesDetalle>();
 }

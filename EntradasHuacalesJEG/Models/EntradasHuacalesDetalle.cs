@@ -18,7 +18,7 @@ namespace EntradasHuacalesJEG.Models
 
         [Range(0, double.MaxValue, ErrorMessage = "El Precio debe ser mayor o igual a 0")]
         public double Precio { get; set; }
-        public EntradasHuacales Entrada { get; set; } = null!;
-        public TiposHuacales Tipo { get; set; } = null!;
+        public EntradasHuacales EntradasHuacales { get; set; } = null!;
+        public TiposHuacales TiposHuacales { get; set; } = null!;
     }
 }
